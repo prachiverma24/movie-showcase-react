@@ -1,0 +1,101 @@
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.movie-card {
+  background: linear-gradient(180deg, rgba(100,108,255,0.06), rgba(0,0,0,0.1));
+  padding: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.movie-card img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+
+.movie-card h3,
+.movie-card p {
+  color: white;
+}
+
+.movie-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: linear-gradient(90deg, rgba(100,108,255,0.12), rgba(100,108,255,0.06));
+  backdrop-filter: blur(4px);
+}
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.75rem 1rem;
+}
+.site-title { margin: 0; font-size: 1.25rem; }
+.site-nav a { margin-left: 1rem; color: #111; text-decoration: none; }
+
+/* Carousel */
+.carousel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem;
+}
+.carousel__viewport {
+  width: 100%;
+  max-width: 1200px;
+  overflow: hidden;
+}
+.carousel__slide {
+  width: 100%;
+  height: 320px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 8px;
+  position: relative;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+.carousel__overlay { position: absolute; left: 0; bottom: 0; right: 0; padding: 1rem; background: linear-gradient(0deg, rgba(0,0,0,0.5), transparent); color: #fff; }
+.carousel__title { margin: 0; }
+.carousel__nav { background: rgba(0,0,0,0.4); color: #fff; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer; }
+
+@media (max-width: 600px) {
+  .carousel__slide { height: 200px; }
+}
+
+/* Modal / Details */
+.modal { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; }
+.modal__backdrop { position: absolute; inset: 0; background-size: cover; background-position: center; filter: blur(6px) brightness(0.45); }
+.modal__content { position: relative; width: 95%; max-width: 1100px; max-height: 90vh; overflow: auto; background: rgba(15,15,20,0.85); color: #fff; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.6); }
+.modal__close { position: absolute; right: 10px; top: 10px; background: rgba(0,0,0,0.5); color: #fff; border: none; padding: 0.5rem; border-radius: 6px; cursor: pointer; }
+.modal__body { display: flex; gap: 1rem; padding: 1.25rem; }
+.modal__left { flex: 0 0 300px; }
+.modal__poster { width: 100%; border-radius: 6px; }
+.modal__right { flex: 1 1 auto; text-align: left; }
+.modal__meta { display: flex; gap: 0.75rem; align-items: center; color: #ddd; margin: 0.5rem 0; }
+.modal__overview p { color: #eee; }
+.modal__video iframe { width: 100%; height: 300px; border: none; border-radius: 6px; }
+.modal__cast ul { list-style: none; padding: 0; display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.cast-item { display: flex; gap: 0.5rem; align-items: center; background: rgba(255,255,255,0.03); padding: 0.5rem; border-radius: 6px; }
+.cast-item img { width: 64px; height: 96px; object-fit: cover; border-radius: 4px; }
+
+@media (max-width: 800px) {
+  .modal__body { flex-direction: column; }
+  .modal__left { flex: none; width: 40%; max-width: 260px; }
+  .modal__video iframe { height: 180px; }
+}
